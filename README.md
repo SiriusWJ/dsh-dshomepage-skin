@@ -1,6 +1,6 @@
 # dsh-dshomepage-skin
 
-这是一个 **DeepSeek Harness（DSH）皮肤插件**，为 **DSH 桌面版与 dsh web（0.2.x）** 提供首页同款背景：WebGL 流体光效、点线网格、数字点云鲸鱼，深色 / 亮色两套配色。
+这是一个 **DeepSeek Harness（DSH）皮肤插件**，为 **DSH 桌面版与 dsh web** 提供首页同款背景：WebGL 流体光效、点线网格、数字点云鲸鱼，深色 / 亮色两套配色。
 
 本仓库基于 [yushi-xxh/dsh-homepage-skin](https://github.com/yushi-xxh/dsh-homepage-skin)（MIT）适配 DSH 0.2.2-rc.1 的桌面端与 Web 端：视觉与交互沿用原作，重写了外壳选择器与版本声明，使其在当前桌面版里能正确透出背景。
 
@@ -12,16 +12,16 @@
 
 | 项 | 值 |
 | --- | --- |
-| 目标运行时 | DSH `>=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`（`engines.dsh`） |
+| 目标运行时 | DSH `>=0.2.2-rc.1 <0.3.0-0`、`>=0.3.0-rc.1 <0.4.0-0` 或 `^0.4.0-alpha.1` |
 | 实测版本 | DSH 0.2.2-rc.1（桌面壳 44.7.0，Windows x64）；DSH 0.3.0-rc.1（Windows x64，验证插件加载与运行） |
-| 另一端 | `dsh web` 0.2.x 同样可用 |
+| 适用平台 | 桌面版和 `dsh web` |
 | 依赖 | 无：bundle 不 require 任何模块，也不使用 slots / locale / store |
 
 相对于上游 0.1.13 的改动：
 
-- 外壳选择器不再绑定 0.1 的 CSS Module 哈希类名（`.pI_x6G_*`）。0.2.x 改为按稳定的 `data-slot` 契约定位：`[data-slot="root"] > div`（AppFrame）、`[data-slot="sidebar"]`、`[data-slot="main.conversation"]`，旧类名仅作选择器回退；声明的支持范围仍为 DSH `>=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`。
+- 优先通过 `data-slot` 定位外壳、侧栏和对话区，旧的 CSS Module 哈希类名仅作回退。
 - 补上 0.2.x 桌面端新增的不透明层：Windows 标题栏下 `frame` / `centerCol` 的底色、标题栏拖拽条 `:before`。
-- 兼容性声明改用 `engines.dsh`（`>=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`）；0.2.2 启动时的版本检查因此放行，不再需要 peerDependencies。
+- 从 0.1.14 起，`engines.dsh` 增加 DSH 0.4 支持，无需安装额外依赖。
 - 插件名 / 门控属性改为 `dsh-dshomepage-skin` / `data-dsh-dshomepage-skin`，可与上游插件同时共存。
 
 ## 安装
@@ -74,7 +74,7 @@ dsh plugin --profile web add github:SiriusWJ/dsh-dshomepage-skin
 
 - `locale/en.json`、`locale/zh.json` 的 `meta.title` / `meta.description`（标题、说明；缺省回退到包名与 `package.json` 的 description）
 - `package.json` 的 `icon`（也可改用 `./icon` 导出）——SVG/PNG/JPEG/WebP，≤256 KiB
-- 「支持的 DSH 版本」写在 `engines.dsh`（`>=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`），说明文字里也直接写明 0.2.2-rc.1+，详情页另有 README
+- 「支持的 DSH 版本」以 `engines.dsh` 为准，详情页另有 README
 - 市场卡片图标使用 `icon.png`（256×256，由同源 `icon.svg` 导出）；`screenshots.json` 声明深色与亮色展示图
 - GitHub topic 和 npm keywords 均声明 `dsh-plugin`；包清单提供 `dsh.bundle.patch` 与 `dsh.client`，可由 DSH 插件管理器直接安装
 

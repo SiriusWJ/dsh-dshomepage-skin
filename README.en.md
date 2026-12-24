@@ -1,6 +1,6 @@
 # dsh-dshomepage-skin
 
-A **DeepSeek Harness (DSH) skin plugin** providing the homepage background — WebGL fluid light, dot grid and a digital point-cloud whale — for the **DSH 0.2.x desktop app** and `dsh web`. Dark and light palettes included.
+A **DeepSeek Harness (DSH) skin plugin** providing the homepage background — WebGL fluid light, dot grid and a digital point-cloud whale — for the **DSH desktop app** and `dsh web`. Dark and light palettes included.
 
 This repository is a DSH 0.2.2-rc.1 port of [yushi-xxh/dsh-homepage-skin](https://github.com/yushi-xxh/dsh-homepage-skin) (MIT). The visuals stay the same; the shell selectors, version declarations and desktop-only layers were rewritten so the skin actually renders in the current desktop build.
 
@@ -12,16 +12,16 @@ This repository is a DSH 0.2.2-rc.1 port of [yushi-xxh/dsh-homepage-skin](https:
 
 | Item | Value |
 | --- | --- |
-| Target runtime | DSH `>=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0` (`engines.dsh`) |
+| Target runtime | DSH `>=0.2.2-rc.1 <0.3.0-0`, `>=0.3.0-rc.1 <0.4.0-0` or `^0.4.0-alpha.1` |
 | Tested against | DSH 0.2.2-rc.1 (desktop shell 44.7.0, Windows x64); DSH 0.3.0-rc.1 (Windows x64, load and run verified) |
-| Other host | `dsh web` 0.2.x |
+| Platforms | Desktop and `dsh web` |
 | Dependencies | None — the bundle requires no client modules and uses no slots/locale/store |
 
 Changes since upstream 0.1.13:
 
-- Shell selectors no longer hard-code the 0.1 CSS Module hashes (`.pI_x6G_*`). 0.2.x is addressed through the stable `data-slot` contract — `[data-slot="root"] > div` (AppFrame), `[data-slot="sidebar"]`, `[data-slot="main.conversation"]` — with the old class names kept only as selector fallbacks; the declared support range remains DSH `>=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`.
+- The shell, sidebar and conversation selectors use `data-slot` attributes, keeping old CSS Module class names only as fallbacks.
 - Covers the opaque layers the 0.2.x desktop shell adds: the frame / center column fill under the Windows title bar and the title-bar drag strip (`:before`).
-- Declares `engines.dsh` (`>=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`) so the 0.2.2 boot compatibility check admits the bundle; no peer dependencies are needed.
+- Version 0.1.14 adds DSH 0.4 support in `engines.dsh` without introducing peer dependencies.
 - Plugin name and gate attribute are `dsh-dshomepage-skin` / `data-dsh-dshomepage-skin`, so it can coexist with the upstream plugin.
 
 ## Install
@@ -62,7 +62,7 @@ The Plugin Manager and Settings read display metadata without activating the plu
 
 - `meta.title` / `meta.description` in `locale/en.json` and `locale/zh.json` (falling back to the package name and the `package.json` description)
 - `icon` in `package.json` (or an `./icon` export) — SVG/PNG/JPEG/WebP, ≤256 KiB
-- Supported DSH versions live in `engines.dsh` (`>=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`); the description also states 0.2.2-rc.1+, and the detail page shows the README
+- Supported DSH versions live in `engines.dsh`; the detail page shows the README
 - `icon.png` is the 256×256 storefront tile exported from the same licensed SVG; `screenshots.json` declares the dark/light screenshots
 - GitHub topics and package keywords include `dsh-plugin`; the manifest declares `dsh.bundle.patch` and `dsh.client` for installation through DSH
 
